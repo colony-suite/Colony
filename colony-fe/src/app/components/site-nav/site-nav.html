@@ -1,0 +1,54 @@
+<header class="bar">
+  <nav aria-label="Main" class="nav">
+    <a routerLink="/" class="brand" (click)="closeMenu()">
+      <app-logo-mark [size]="38" />
+      <span>Colony</span>
+    </a>
+
+    <div class="navlinks">
+      @for (i of items; track i.label) {
+        @if (i.fragment) {
+          <a class="navlink" routerLink="/" [fragment]="i.fragment">{{ i.label }}</a>
+        } @else {
+          <a class="navlink" [routerLink]="i.route" routerLinkActive="active" ariaCurrentWhenActive="page">{{ i.label }}</a>
+        }
+      }
+    </div>
+
+    <div class="actions">
+      <button type="button" class="icon-btn" (click)="theme.toggle()"
+        [attr.aria-label]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+        [attr.title]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'">
+        <app-icon [name]="theme.isDark() ? 'sun' : 'moon'" />
+      </button>
+      <a routerLink="/login" class="pill-light navlogin">Log in</a>
+      <a [href]="github" target="_blank" rel="noopener" class="pill-dark gh" aria-label="Follow the build on GitHub" title="Follow the build">
+        <app-icon name="github" />
+      </a>
+      <button type="button" class="icon-btn menubtn" (click)="menuOpen.set(!menuOpen())"
+        [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'" [attr.aria-expanded]="menuOpen()">
+        <app-icon [name]="menuOpen() ? 'close' : 'menu'" />
+      </button>
+    </div>
+  </nav>
+</header>
+
+@if (menuOpen()) {
+  <div class="mobmenu">
+    <div class="mobinner">
+      @for (i of items; track i.label) {
+        @if (i.fragment) {
+          <a class="mlink" routerLink="/" [fragment]="i.fragment" (click)="closeMenu()">
+            <span class="mico"><app-icon name="path" [path]="i.icon" /></span>{{ i.label }}
+          </a>
+        } @else {
+          <a class="mlink" [routerLink]="i.route" routerLinkActive="active" (click)="closeMenu()">
+            <span class="mico"><app-icon name="path" [path]="i.icon" /></span>{{ i.label }}
+          </a>
+        }
+      }
+      <a routerLink="/login" class="pill-light big" style="margin-top: 16px" (click)="closeMenu()">Log in</a>
+      <a [href]="github" target="_blank" rel="noopener" class="pill-dark big" (click)="closeMenu()">Follow the build</a>
+    </div>
+  </div>
+}
