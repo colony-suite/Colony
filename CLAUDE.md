@@ -4,16 +4,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Read first
 
-- [`README.md`](README.md): what Colony is, repository layout, links to the designs.
-- [`DEVELOPMENT.md`](DEVELOPMENT.md): setup, workflow, **naming rules for issues, branches, PRs and
-  commits**, and the folder structure. Follow it for every branch and PR you create.
-- [`colony-fe/README.md`](colony-fe/README.md): the Angular app.
+- [`README.md`](README.md): what Colony is, related repositories, repository layout, links to the designs.
+- [`DEVELOPMENT.md`](DEVELOPMENT.md): setup, folder structure and code conventions for this repo.
+- Org-wide [CONTRIBUTING.md](https://github.com/colony-suite/.github/blob/main/CONTRIBUTING.md):
+  workflow and **naming rules for issues, branches, PRs and commits**. Follow it for every branch
+  and PR you create.
 - [`design/README.md`](design/README.md): the design sources. They are the source of truth for
   layout, copy, colour, type and animation.
 
 ## Commands
 
-Run from `colony-fe/`:
+Run from the repository root:
 
 ```bash
 npm start                                     # dev server, :4200
@@ -24,7 +25,9 @@ npx ng test --include src/app/app.spec.ts     # single spec file
 
 ## Architecture
 
-- Angular 22, standalone components, no backend yet. Deployed as a static bundle (VPS now, Lodge later).
+- This repo (`colony-fe`, formerly `colony`) is the frontend only. The shared account backend is
+  planned as a separate repo, `colony-be`. Each tool (cache, kit, ...) has its own repo.
+- Angular 22 at the repo root, standalone components, no backend yet. Deployed as a static bundle (VPS now, Lodge later).
 - `src/app/` is split into `core/` (services, config, data), `components/<name>/` (shared UI) and
   `pages/<name>/` (routed screens, lazy-loaded from `app.routes.ts`). One folder per component, with
   its `.ts`, `.html` and `.css` together. Pages are added per issue, so `pages/` may not exist yet.
@@ -37,7 +40,7 @@ npx ng test --include src/app/app.spec.ts     # single spec file
 
 ## Brand
 
-- Logo: lodge-lines mark. SVGs are in `design/logos/` and `colony-fe/public/logos/`.
+- Logo: lodge-lines mark. SVGs are in `design/logos/` and `public/logos/`.
 - Slate & Clay: slate `#33404A`, clay `#C77D5B`, water `#9DB0BA`, off-white `#F7F4F0`, dark
   background `#1C2329`, dark clay `#D38C6A`, dark water `#6B7F8A`.
 - Fonts: Fraunces for headings, Inter for body, JetBrains Mono in the terminal.
@@ -45,6 +48,7 @@ npx ng test --include src/app/app.spec.ts     # single spec file
 ## Conventions that are easy to get wrong
 
 - Branches are `colony-issue-<number>-<kebab-description>`, PR titles are
-  `COLONY-ISSUE-<number>: <Description>`, and PRs target `develop`. Details are in `DEVELOPMENT.md`.
+  `COLONY-ISSUE-<number>: <Description>`, and PRs target `develop`. Details are in the org-wide
+  CONTRIBUTING.md.
 - Product is pre-release: install and docs sections stay marked "Coming soon" until they are real.
 - License is planned as MIT, but there is no `LICENSE` file yet.
