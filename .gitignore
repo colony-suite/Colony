@@ -1,0 +1,27 @@
+# Repo-wide ignores. The Angular app adds its own in colony-fe/.gitignore.
+
+# Dependencies and build output
+node_modules/
+dist/
+.angular/
+coverage/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.swp
+
+# OS and logs
+.DS_Store
+Thumbs.db
+*.log
