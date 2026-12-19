@@ -1,0 +1,49 @@
+/* Slate & Clay tokens. The light/dark class sits on <html> (see ThemeService). */
+:root, .light {
+  color-scheme: light;
+  --bg: #F7F4F0; --card: #FFFFFF; --chip: #EFEAE3; --sunk: #F3EFE9; --line: #DDD5CA;
+  --text: #26313A; --ink: #33404A; --muted: #46525C; --muted2: #5A666F; --eyebrow: #9A5435;
+  --hover: #EAE4DB; --btn: #33404A; --btnt: #F7F4F0; --clay: #C77D5B; --claytx: #A65D3C;
+  --water: #9DB0BA; --bar: #33404A; --now: #F6E4DA; --nowt: #83452A;
+  --sky: #F1E7DB; --hill: #E2D6C7; --hill2: #D3C4B1; --tree: #8FA3AD; --pond: #C9D5DB;
+  --field: #FAF8F5; --track: #F1ECE5; --shadow: rgba(38, 49, 58, .12);
+}
+.dark {
+  color-scheme: dark;
+  --bg: #1C2329; --card: #252E35; --chip: #2E3840; --sunk: #222A30; --line: #3A464F;
+  --text: #E9E6E1; --ink: #F3F0EB; --muted: #C4CCD2; --muted2: #A9B3BA; --eyebrow: #E3A07F;
+  --hover: #2E3840; --btn: #D38C6A; --btnt: #1C2329; --clay: #D38C6A; --claytx: #E3A07F;
+  --water: #6B7F8A; --bar: #EEE9E2; --now: #45302A; --nowt: #F3BFA4;
+  --sky: #1F282F; --hill: #28323A; --hill2: #2F3A43; --tree: #3E4E58; --pond: #2A363E;
+  --field: #1F272D; --track: #2E3840; --shadow: rgba(0, 0, 0, .35);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; min-height: 100vh; font-family: Inter, system-ui, sans-serif; line-height: 1.6;
+  color: var(--text); background: var(--bg); transition: background .25s ease, color .25s ease;
+}
+a { color: var(--ink); }
+h1, h2, h3 { font-family: Fraunces, Georgia, serif; font-weight: 500; color: var(--ink); }
+:focus-visible { outline: 2px solid #C77D5B; outline-offset: 3px; }
+
+/* Logo parts */
+.lb { fill: var(--bar); } .lc { fill: var(--clay); } .lw { stroke: var(--water); } .lt { fill: var(--card); }
+
+/* Shared pill buttons */
+.pill-dark, .pill-light {
+  text-decoration: none; font-weight: 600; border-radius: 999px; border: none; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-family: inherit;
+}
+.pill-dark { background: var(--btn); color: var(--btnt); }
+.pill-dark:hover { filter: brightness(1.12); }
+.pill-light { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(38, 49, 58, .08); }
+.pill-light:hover { background: var(--hover); }
+
+.eyebrow { font-size: 14px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: var(--eyebrow); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}

@@ -2,58 +2,49 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Read first
+
+- [`README.md`](README.md): what Colony is, repository layout, links to the designs.
+- [`DEVELOPMENT.md`](DEVELOPMENT.md): setup, workflow, **naming rules for issues, branches, PRs and
+  commits**, and the folder structure. Follow it for every branch and PR you create.
+- [`colony-fe/README.md`](colony-fe/README.md): the Angular app.
+- [`design/README.md`](design/README.md): the design sources. They are the source of truth for
+  layout, copy, colour, type and animation.
+
 ## Commands
 
-Run from `colony-fe/` (the Angular app; `design/` at the repo root holds the design sources and is the source of truth):
+Run from `colony-fe/`:
 
 ```bash
-npm start                                        # dev server, :4200
-npm run build                                    # production build, must pass
-npm test                                         # Vitest via ng test
-npx ng test --include src/app/app.spec.ts        # single spec file
+npm start                                     # dev server, :4200
+npm run build                                 # production build, must pass
+npm test                                      # Vitest via ng test
+npx ng test --include src/app/app.spec.ts     # single spec file
 ```
 
 ## Architecture
 
-- Layout of `src/app/`: `core/` (config, tool data, theme service, password rules), `components/<name>/` (shared UI: icon, logo-mark, site-nav, site-footer), `pages/<name>/` (routed screens). One folder per component, with its `.ts`, `.html` and `.css` together.
-- Standalone components, lazy routes in `src/app/app.routes.ts`. `/tools` and `/docs` share one `ComingSoon` component fed by route data. `/login` and `/signup` share `Auth` (`data.mode`).
-- Theme: class `light`/`dark` on `<html>`, set by `ThemeService` and an inline script in `index.html` (keep the two in step). Tokens are CSS variables in `src/styles.css`.
-- In component CSS, never write `.dark .x`: Angular's scoping stops it matching. Use `:host-context(.dark) .x`.
-- Placeholders (GitHub, installer URL) live in `src/app/core/site.config.ts`. There is no backend; the auth forms are inert.
-
-## What this is
-
-Colony is the home site for a family of open-source developer tools, each its own project. The tagline is "Every tool, one home."
-
-- The site introduces the tools (Cache, Kit, Pond, Lodge and more) and shows the build order. Cache is being built first.
-- It will offer the installer once that exists, and links to the shared Colony account login.
-- Install and docs sections are marked "Coming soon" until they're real.
-- Pages: Landing, Tools, Docs, and Login/Signup via the shared Colony account. The account itself lives outside this repo, so this site only links to it.
-- License: MIT (my pick, since the brief left it open). There is no `LICENSE` file yet.
-
-## Stack
-
-Angular 22. Deploy to a VPS now and to Lodge later, so the build stays a static bundle.
+- Angular 22, standalone components, no backend yet. Deployed as a static bundle (VPS now, Lodge later).
+- `src/app/` is split into `core/` (services, config, data), `components/<name>/` (shared UI) and
+  `pages/<name>/` (routed screens, lazy-loaded from `app.routes.ts`). One folder per component, with
+  its `.ts`, `.html` and `.css` together. Pages are added per issue, so `pages/` may not exist yet.
+- Theme: a `light` or `dark` class on `<html>`, set by `ThemeService` and by the inline script in
+  `index.html` (keep the two in step). The choice is saved in `localStorage` under `colony-theme`.
+  Tokens are CSS variables in `src/styles.css`.
+- In component CSS never write `.dark .x`: Angular's scoping stops it matching. Use `:host-context(.dark) .x`.
+- Placeholders (GitHub, installer URL) belong in `src/app/core/site.config.ts`. Login and signup forms
+  are inert until the shared Colony account exists, and this site only links to it.
 
 ## Brand
 
-- Logo: the "lodge-lines" mark. SVGs go in `public/logos/`.
-- Palette, Slate & Clay:
+- Logo: lodge-lines mark. SVGs are in `design/logos/` and `colony-fe/public/logos/`.
+- Slate & Clay: slate `#33404A`, clay `#C77D5B`, water `#9DB0BA`, off-white `#F7F4F0`, dark
+  background `#1C2329`, dark clay `#D38C6A`, dark water `#6B7F8A`.
+- Fonts: Fraunces for headings, Inter for body, JetBrains Mono in the terminal.
 
-  | Token | Hex |
-  |---|---|
-  | slate | `#33404A` |
-  | clay | `#C77D5B` |
-  | mist | `#9DB0BA` |
-  | paper | `#F7F4F0` |
-  | dark | `#1C2329` |
+## Conventions that are easy to get wrong
 
-  The names are mine, so rename them to whatever the designs call them. Dark mode uses `#1C2329`.
-- Fonts: Fraunces for display and Inter for body text.
-
-## Planned layout
-
-- `src/`: site source
-- `public/logos/`: logo SVGs
-- `docs/`: documentation content
-- `README.md`: should link to the designs (currently empty)
+- Branches are `colony-issue-<number>-<kebab-description>`, PR titles are
+  `COLONY-ISSUE-<number>: <Description>`, and PRs target `develop`. Details are in `DEVELOPMENT.md`.
+- Product is pre-release: install and docs sections stay marked "Coming soon" until they are real.
+- License is planned as MIT, but there is no `LICENSE` file yet.
