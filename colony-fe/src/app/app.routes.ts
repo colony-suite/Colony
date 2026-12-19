@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 
-// Log in and Sign up are added in their own PR; until then they fall back to the landing page.
 export const routes: Routes = [
   { path: '', title: 'Colony: every tool, one home', loadComponent: () => import('./pages/landing/landing').then(m => m.Landing) },
   {
@@ -13,5 +12,7 @@ export const routes: Routes = [
     data: { eyebrow: 'Documentation', copy: 'The guides are being written alongside the code. Install, the CLI for each tool and how the tools fit together will be documented with the first release.' },
     loadComponent: () => import('./pages/coming-soon/coming-soon').then(m => m.ComingSoon),
   },
+  { path: 'login', title: 'Log in · Colony', data: { mode: 'login' }, loadComponent: () => import('./pages/auth/auth').then(m => m.Auth) },
+  { path: 'signup', title: 'Sign up · Colony', data: { mode: 'signup' }, loadComponent: () => import('./pages/auth/auth').then(m => m.Auth) },
   { path: '**', redirectTo: '' },
 ];

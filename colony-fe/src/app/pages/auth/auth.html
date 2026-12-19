@@ -1,0 +1,119 @@
+<div class="page">
+  <svg class="bg" aria-hidden="true" viewBox="0 0 1440 960" preserveAspectRatio="xMidYMax slice">
+    <rect width="1440" height="960" class="sky"/>
+    <g class="stars"><circle cx="90" cy="70" r="2"/><circle cx="210" cy="140" r="1.5"/><circle cx="340" cy="60" r="2"/><circle cx="560" cy="90" r="1.6"/><circle cx="720" cy="40" r="1.5"/><circle cx="860" cy="120" r="2"/><circle cx="1010" cy="60" r="1.5"/><circle cx="1180" cy="140" r="2"/><circle cx="1330" cy="70" r="1.6"/><circle cx="640" cy="190" r="1.2"/></g>
+    <circle class="sun" cx="560" cy="170" r="58"/>
+    <g class="moon"><circle cx="560" cy="170" r="46" fill="#EEE9E2"/><circle cx="580" cy="156" r="42" class="skyf"/></g>
+    <path class="h1" d="M0 640 C220 560 420 590 640 620 C860 650 1080 570 1440 600 L1440 960 L0 960Z"/>
+    <path class="tr" d="M40 650 l48 -150 l48 150z M980 650 l48 -150 l48 150z M1060 650 l48 -150 l48 150z M1150 650 l48 -150 l48 150z M1250 650 l48 -150 l48 150z M1340 650 l48 -150 l48 150z"/>
+    <path class="h2" d="M0 720 C260 680 520 700 760 712 C1000 724 1220 690 1440 700 L1440 960 L0 960Z"/>
+    <path class="tr2" d="M0 735 l38 -120 l38 120z M70 735 l38 -120 l38 120z M1100 735 l38 -120 l38 120z M1200 735 l38 -120 l38 120z M1380 735 l38 -120 l38 120z"/>
+    <g transform="translate(250 640)"><rect class="lc" x="104" y="0" width="56" height="26" rx="13"/><rect class="lb2" x="70" y="36" width="124" height="26" rx="13"/><rect class="lb2" x="40" y="72" width="184" height="26" rx="13"/><rect class="lb2" x="12" y="108" width="240" height="26" rx="13"/></g>
+    <rect x="0" y="770" width="1440" height="190" class="pond"/>
+    <path class="wave lw" [attr.d]="wave1" fill="none" stroke-width="5" stroke-linecap="round"/>
+    <path class="wave lw" [attr.d]="wave2" fill="none" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+    <g class="swim"><g transform="translate(1500 835)"><ellipse cx="0" cy="0" rx="24" ry="9" fill="#8A5A42"/><circle cx="-20" cy="-5" r="9" fill="#8A5A42"/><circle cx="-24" cy="-7" r="1.8" fill="#1C2329"/><path d="M26,0 q18,-2 28,5" stroke="#6E4634" stroke-width="8" stroke-linecap="round" fill="none"/></g></g>
+  </svg>
+
+  <div class="col">
+    <header class="top">
+      <a routerLink="/" aria-label="Colony home" class="brand"><app-logo-mark [size]="36" /><span>Colony</span></a>
+      <div class="topr">
+        <a routerLink="/" class="backlink">Back to site</a>
+        <button type="button" class="iconbtn" (click)="theme.toggle()"
+          [attr.aria-label]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+          [attr.title]="theme.isDark() ? 'Switch to light mode' : 'Switch to dark mode'">
+          <app-icon [name]="theme.isDark() ? 'sun' : 'moon'" />
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="grid">
+        <div class="copy rise">
+          @if (theme.isDark()) {
+            <p class="big">Back to the lodge, <em>at your pace.</em></p>
+            <p class="lede">Your account and settings follow you across every Colony tool, whenever you get to the work.</p>
+          } @else {
+            <p class="big">Every tool, <em>one</em> home.</p>
+            <p class="lede">Sign in once and use Cache, Kit, Pond and the rest of the colony with the same account.</p>
+          }
+        </div>
+
+        <div class="card">
+          <form (submit)="submit($event)" [attr.aria-label]="isLogin ? 'Log in' : 'Sign up'">
+            <div role="group" aria-label="Choose" class="tabs">
+              <button type="button" class="tab" [class.on]="isLogin" [attr.aria-pressed]="isLogin" (click)="go('login')">Log in</button>
+              <button type="button" class="tab" [class.on]="!isLogin" [attr.aria-pressed]="!isLogin" (click)="go('signup')">Sign up</button>
+            </div>
+
+            <div class="titles">
+              @if (isLogin) {
+                <h1>Welcome back to <em>Colony.</em></h1>
+                <p class="sub">One account for every Colony tool.</p>
+              } @else {
+                <h1>Join the <em>colony.</em></h1>
+                <p class="sub">One account for Cache, Kit, Pond and every tool after.</p>
+              }
+            </div>
+
+            @if (!isLogin) {
+              <div class="row">
+                <div class="field"><label for="name">Name</label><input id="name" class="inp" type="text" autocomplete="name" placeholder="Your name"></div>
+                <div class="field"><label for="semail">Email</label><input id="semail" class="inp" type="email" autocomplete="email" placeholder="you@example.com"></div>
+              </div>
+            } @else {
+              <div class="field"><label for="email">Email</label><input id="email" class="inp" type="email" autocomplete="email" placeholder="you@example.com"></div>
+            }
+
+            <div class="field">
+              <div class="pwhead">
+                <label for="pw">Password</label>
+                @if (isLogin) { <a href="#forgot" class="small">Forgot password?</a> }
+              </div>
+              <div class="pwbox">
+                <input id="pw" class="inp" [type]="showPw() ? 'text' : 'password'"
+                  [attr.autocomplete]="isLogin ? 'current-password' : 'new-password'"
+                  [attr.aria-describedby]="!isLogin && showRules() ? 'pw-rules' : null"
+                  [value]="pw()" (input)="pw.set($any($event.target).value)" style="padding-right: 52px">
+                <button type="button" class="eye" (click)="showPw.set(!showPw())"
+                  [attr.aria-label]="showPw() ? 'Hide password' : 'Show password'" [attr.title]="showPw() ? 'Hide password' : 'Show password'">
+                  <app-icon [name]="showPw() ? 'eye-off' : 'eye'" />
+                </button>
+              </div>
+              @if (!isLogin && showRules()) {
+                <ul id="pw-rules" class="rules" aria-label="Password rules">
+                  @for (r of rules; track r; let i = $index) {
+                    <li class="rule" [class.ok]="checks()[i]"><span class="dot" aria-hidden="true">{{ checks()[i] ? '✓' : '○' }}</span>{{ r }}</li>
+                  }
+                </ul>
+              }
+            </div>
+
+            @if (isLogin) {
+              <label class="check"><input type="checkbox" class="chk" checked> Keep me logged in on this device</label>
+              <button type="submit" class="pill main">Log in</button>
+            } @else {
+              <label class="check"><input type="checkbox" class="chk"> <span>I agree to the <a href="#terms">Terms</a> and <a href="#privacy">Privacy note</a>.</span></label>
+              <button type="submit" class="pill main">Create account</button>
+            }
+
+            <div class="divd"><span></span>{{ isLogin ? 'or log in with' : 'or sign up with' }}<span></span></div>
+            <div class="socials">
+              <button type="button" class="social" [attr.aria-label]="(isLogin ? 'Log in' : 'Sign up') + ' with Google'" title="Google"><app-icon name="google" [size]="22" /></button>
+              <button type="button" class="social" [attr.aria-label]="(isLogin ? 'Log in' : 'Sign up') + ' with GitHub'" title="GitHub"><app-icon name="github" [size]="22" /></button>
+            </div>
+
+            @if (isLogin) {
+              <p class="switch">New to Colony? <button type="button" class="linkbtn" (click)="go('signup')">Create an account</button></p>
+            } @else {
+              <p class="switch">Already have an account? <button type="button" class="linkbtn" (click)="go('login')">Log in</button></p>
+            }
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer class="foot"><span>Colony is a family of open-source developer tools.</span><span>One account works across every Colony tool. Nothing is sold or shared.</span></footer>
+  </div>
+</div>
