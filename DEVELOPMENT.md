@@ -40,7 +40,7 @@ PR #9 on, everything targets `develop`.
 
 - Format: `colony-issue-<number>-<short-kebab-description>`, all lowercase.
   - `colony-issue-8-fe-project-setup`
-  - `colony-issue-10-upload-basic-project-files`
+  - `colony-issue-6-upload-basic-project-files`
 - The number is the issue the branch resolves. One issue, one branch.
 - Branches created by tools keep their generated names, for example
   `add-claude-github-actions-<id>` and `claude/project-thread-<id>`. Do not copy those for
