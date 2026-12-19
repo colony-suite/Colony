@@ -1,0 +1,21 @@
+<app-site-nav />
+<main class="sec">
+  <div class="soon">
+    <app-logo-mark [size]="96" tile="var(--sunk)" />
+    <span class="eyebrow small">{{ data.eyebrow }}</span>
+    <h1>Coming <em>soon.</em></h1>
+    <p>{{ data.copy }}</p>
+    @if (data.showTools) {
+      <ul class="chips" aria-label="Tool status">
+        @for (t of tools; track t.name) {
+          <li [class.now]="t.status === 'Building first'">{{ t.name }}<span> · {{ t.status }}</span></li>
+        }
+      </ul>
+    }
+    <div class="btns">
+      <a [href]="github" target="_blank" rel="noopener" class="pill-dark btn"><app-icon name="github" [size]="18" />Follow the build</a>
+      <a routerLink="/" class="pill-light btn sunk">Back to the pond</a>
+    </div>
+  </div>
+</main>
+<app-site-footer />
