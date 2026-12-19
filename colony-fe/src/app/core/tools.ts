@@ -1,0 +1,20 @@
+export interface Tool {
+  name: string;
+  /** Position on the pond map, in percent. */
+  x: number;
+  y: number;
+  replaces: string;
+  status: string;
+  body: string;
+  meaning: string;
+}
+
+export const TOOLS: Tool[] = [
+  { name: 'Cache', x: 50, y: 13, replaces: 'nothing, it is new', status: 'Building first', body: 'Planner, tasks and notes in one dashboard. It gives each commitment its share of your week and warns you before you say yes to too much.', meaning: 'Beavers store a winter food cache beside the lodge.' },
+  { name: 'Kit', x: 80, y: 25, replaces: 'Git and gh', status: 'Next', body: 'A Git-compatible core: same objects, same smart HTTP protocol. Then pull requests, issues and repos from the terminal.', meaning: 'A baby beaver: small, and where everything starts.' },
+  { name: 'Pond', x: 87, y: 60, replaces: 'PostgreSQL', status: 'Planned', body: 'SQL, indexes and the Postgres wire protocol first. Then JSON and vectors as extensions.', meaning: 'The pond holds everything the colony needs.' },
+  { name: 'Colony', x: 30, y: 85, replaces: 'Homebrew and rustup', status: 'Planned', body: 'colony install, update and remove, pulling the right build for your OS. Plus this site.', meaning: 'A group of beavers: the whole family.' },
+  { name: 'Lodge', x: 70, y: 85, replaces: 'Vercel and Render', status: 'Planned', body: 'lodge deploy and lodge logs, with BeaverBuild building each app before it moves in.', meaning: 'The home a beaver builds. Apps live there.' },
+  { name: 'Canal', x: 13, y: 60, replaces: 'Nginx and Traefik', status: 'Later', body: 'A reverse proxy with routing, rate limits, health checks and TLS.', meaning: 'Beavers dig canals to move things between lodges.' },
+  { name: 'Chisel', x: 20, y: 25, replaces: 'Claude Code', status: 'Later', body: 'A coding agent that reads files, edits them and runs commands until the task is done.', meaning: 'A beaver’s teeth shape wood like the agent shapes code.' },
+];

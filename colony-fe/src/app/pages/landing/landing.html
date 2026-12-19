@@ -1,0 +1,124 @@
+<app-site-nav />
+
+<main>
+<!-- Hero scene -->
+<header id="top" class="herowrap">
+  <div class="para" #scene>
+    <div class="heroText">
+      <div class="eyebrow">A family of developer tools</div>
+      <h1>Every tool has a home <em>by the pond.</em></h1>
+      <p>Kit, Pond, Lodge, Cache and more. Built from first principles, working with the tools you already use, and named after the beaver.</p>
+      <div class="heroBtns">
+        <a routerLink="/signup" class="pill-light hbtn">Try it now, free</a>
+        <a [href]="github" target="_blank" rel="noopener" class="pill-dark hbtn"><app-icon name="github" [size]="18" />Follow the build</a>
+      </div>
+    </div>
+    <svg class="scene" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A beaver lodge on a pond at the foot of hills, with a beaver swimming past">
+      <g class="sun"><circle class="sunc lc" cx="780" cy="110" r="46" opacity=".85"/><g class="moon"><circle cx="780" cy="110" r="38" fill="#EEE9E2"/><circle class="moonc" cx="796" cy="100" r="34"/></g></g>
+      <path class="h1" d="M0,250 C180,170 340,190 520,230 C700,270 860,160 1200,210 L1200,360 L0,360 Z" fill="var(--hill)"/>
+      <g class="h2"><path d="M0,280 C220,230 420,250 620,270 C820,290 1000,230 1200,250 L1200,360 L0,360 Z" fill="var(--hill2)"/>
+      <path d="M120,262 l18,-46 l18,46 z M160,258 l14,-36 l14,36 z M1010,246 l18,-48 l18,48 z M1050,250 l14,-34 l14,34 z M1080,252 l12,-28 l12,28 z" fill="var(--tree)"/></g>
+      <rect x="0" y="292" width="1200" height="68" fill="var(--pond)"/>
+      <g class="lodge"><g transform="translate(470 156)">
+        <rect class="lc" x="104" y="0" width="52" height="26" rx="13"/><rect class="lb" x="72" y="36" width="116" height="26" rx="13"/><rect class="lb" x="44" y="72" width="172" height="26" rx="13"/><rect class="lb" x="18" y="108" width="224" height="26" rx="13"/>
+      </g></g>
+      <path class="wave lw" [attr.d]="wave" fill="none" stroke-width="5" stroke-linecap="round"/>
+      <g class="swim"><g transform="translate(1260 330)"><ellipse cx="0" cy="0" rx="22" ry="8" fill="#8A5A42"/><circle cx="-18" cy="-4" r="8" fill="#8A5A42"/><circle cx="-22" cy="-6" r="1.6" fill="#1C2329"/><path d="M24,0 q16,-2 26,4" stroke="#6E4634" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M30,8 q20,2 40,0" class="lw" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/></g></g>
+    </svg>
+  </div>
+</header>
+
+<!-- Around the pond map -->
+<section id="pond" class="sec wide">
+  <div class="head">
+    <div class="eyebrow">Around the pond</div>
+    <h2>Pick a tool to see what it replaces.</h2>
+    <p>Each one works on its own, with the others, or with the standard tool it replaces.</p>
+  </div>
+  <div class="detailGrid">
+    <div class="map">
+      <svg class="links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        @for (t of tools; track t.name) {
+          <line x1="50" y1="50" [attr.x2]="t.x" [attr.y2]="t.y" [attr.stroke]="t.name === pick() ? 'var(--clay)' : 'var(--line)'" stroke-width="2" vector-effect="non-scaling-stroke"/>
+        }
+      </svg>
+      <div class="hubnode">
+        <svg width="64" height="64" viewBox="0 0 200 200" aria-hidden="true"><rect class="lc" x="76" y="48" width="48" height="18" rx="9"/><rect class="lb" x="54" y="75" width="92" height="18" rx="9"/><rect class="lb" x="36" y="102" width="128" height="18" rx="9"/><rect class="lb" x="22" y="129" width="156" height="18" rx="9"/><path class="lw" d="M30,162 q10,-6 20,0 t20,0 t20,0 t20,0 t20,0 t20,0 t20,0" fill="none" stroke-width="5" stroke-linecap="round"/></svg>
+      </div>
+      @for (t of tools; track t.name) {
+        <button type="button" class="tnode" [class.on]="t.name === pick()" (click)="pick.set(t.name)"
+          [attr.aria-pressed]="t.name === pick()" [style.left.%]="t.x" [style.top.%]="t.y">{{ t.name }}</button>
+      }
+    </div>
+    <div class="mapdetail" aria-live="polite">
+      <span class="status">{{ sel().status }}</span>
+      <h3>{{ sel().name }}</h3>
+      <div class="replaces">Replaces {{ sel().replaces }}</div>
+      <p>{{ sel().body }}</p>
+      <div class="why">
+        <div class="whyl">Why the name</div>
+        <div class="whyt">{{ sel().meaning }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it grows -->
+<section id="grow" class="sec narrow">
+  <div class="eyebrow">How the colony grows</div>
+  <h2 class="grow-h">One lodge at a time, each helping build the next.</h2>
+  <div class="fx road">
+    <div class="rail"></div>
+    @for (r of road; track r.n) {
+      <div class="step lift" [style.--d]="r.delay">
+        <span class="dot" [class.first]="r.n === 1"></span>
+        <span class="stepn">Step {{ r.n }}</span>
+        <span class="stepname">{{ r.name }}</span>
+        <span class="stepwhat">{{ r.what }}</span>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- Install -->
+<section id="install" class="sec fx inst">
+  <div class="badge">Preview · the installer arrives after Cache, Kit and Pond</div>
+  <h2>One command for <em>the whole colony.</em></h2>
+  <p class="instp">Install Kit, Pond, Lodge and the rest with one small tool. It fetches the right build for your system and puts it on your PATH.</p>
+  <div class="osgroup" role="group" aria-label="Operating system">
+    @for (o of oses; track o) {
+      <button type="button" class="chipbtn" [class.on]="o === os()" [attr.aria-pressed]="o === os()" (click)="os.set(o)">{{ o }}</button>
+    }
+  </div>
+  <div class="termwrap">
+    <div class="termbar">
+      <span style="background: #D38C6A"></span><span style="background: #9DB0BA"></span><span style="background: #6B7F8A"></span>
+      <span class="shell">{{ install().shell }}</span>
+    </div>
+    <div class="term">
+      <div class="cmdrow">
+        <div class="ln" style="--d: 0s; white-space: nowrap"><span class="ps">$</span> {{ install().cmd }}</div>
+        <button type="button" class="copybtn" (click)="copy()">{{ copied() ? 'Copied' : 'Copy' }}</button>
+      </div>
+      <div class="ln dim" style="--d: .5s">Installed colony to {{ install().path }}</div>
+      <div class="ln" style="--d: 1s"><span class="ps">$</span> colony install kit pond</div>
+      <div class="ln dim" style="--d: 1.5s">Fetching kit and pond for {{ install().target }}</div>
+      <div class="ln ok" style="--d: 2s">Done. kit and pond are on your PATH.</div>
+      <div class="ln" style="--d: 2.4s"><span class="ps">$</span> <span class="cur"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="join" class="sec wide ctawrap">
+  <div class="cta">
+    <div class="ctatext">
+      <h2>Watch the colony being built.</h2>
+      <p>Cache comes first, then Kit. Every repo is open source, one per tool.</p>
+    </div>
+    <a [href]="github" target="_blank" rel="noopener" class="ctabtn"><app-icon name="github" [size]="18" />Follow the build</a>
+  </div>
+</section>
+</main>
+
+<app-site-footer />
